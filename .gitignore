@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.sem-data/
+.sem-cache/
+*.log
+.DS_Store

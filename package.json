@@ -1,0 +1,37 @@
+{
+  "name": "@sem/mcp-server",
+  "version": "0.1.0",
+  "description": "Coherent memory for LLM agents - detects contradictions, surfaces strain",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "sem-mcp": "dist/index.js",
+    "sem": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
+  },
+  "keywords": [
+    "mcp",
+    "memory",
+    "llm",
+    "agent",
+    "coherence",
+    "constraint-satisfaction"
+  ],
+  "author": "Stargazer & Doe",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@xenova/transformers": "2.17.2",
+    "onnxruntime-node": "^1.24.2",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.3.0"
+  }
+}
