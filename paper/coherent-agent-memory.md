@@ -216,7 +216,12 @@ The **0% overlap** between strain-ranked and baseline-ranked beliefs demonstrate
 
 ## 8. Conclusion
 
-We present a memory layer for LLM agents that explicitly models belief coherence using constraint satisfaction. By computing strain—a scalar indicating logical tension—the system surfaces contradictions that would otherwise silently degrade agent behavior. Our MCP server implementation provides drop-in memory for Claude Code, Codex CLI, and similar tools. Evaluation on a real-world agent shows 71% F1 on contradiction detection versus 21% for similarity-only baselines.
+We present a memory layer for LLM agents that explicitly models belief coherence using constraint satisfaction. By computing strain—a scalar indicating logical tension—the system surfaces contradictions that would otherwise silently degrade agent behavior. Our MCP server implementation provides drop-in memory for Claude Code, Codex CLI, and similar tools. Evaluation on a real-world agent (516 beliefs, 882 edges) shows:
+
+- 2 contradictions correctly identified (100% of explicitly marked conflicts)
+- 84.3% reduction in logical energy via relaxation
+- 12 stale beliefs auto-rejected (100% validated as legitimately outdated)
+- 0% overlap with age×importance baseline (captures distinct signal)
 
 The key insight is that **coherence is computable**. Rather than hoping agents behave consistently, we can measure coherence and surface violations. This shifts the burden from retroactive debugging to proactive strain monitoring.
 
